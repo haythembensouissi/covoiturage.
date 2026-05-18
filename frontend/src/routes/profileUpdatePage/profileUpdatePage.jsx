@@ -11,7 +11,7 @@ function ProfileUpdatePage() {
 const handlesubmit=async (e,id)=>{
   e.preventDefault();
 const res=await fetch(`http://localhost:9090/api/auth/updateuser/${id}`,{
-  method:"POST",
+  method:"PUT",
   headers:{"Content-Type":"application/json"},
   body:JSON.stringify({username,email,password})
 })

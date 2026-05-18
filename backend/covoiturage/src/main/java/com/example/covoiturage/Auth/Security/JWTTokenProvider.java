@@ -17,15 +17,12 @@ import java.util.Date;
 public class JWTTokenProvider {
 
     private final Key jwtSecretKey;
+    private final int jwtExpirationInMs;
 
-
-    private int jwtExpirationInMs;
-
-    public JWTTokenProvider() {
-        // Generate a secure key
+    // ✅ inject via constructor so @Value actually works
+    public JWTTokenProvider(@Value("${jwt.expiration}") int jwtExpirationInMs) {
         this.jwtSecretKey = Keys.secretKeyFor(SignatureAlgorithm.HS512);
-        System.out.println("JWT Secret Key generated successfully.");
-        System.out.println("JWT Expiration in Ms: " + jwtExpirationInMs);
+        this.jwtExpirationInMs = jwtExpirationInMs;
     }
 
     public String generateToken(Authentication authentication) {

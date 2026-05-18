@@ -9,7 +9,7 @@ function Review({ itemId }) {
   const [visibleReviews, setVisibleReviews] = useState(2); // Number of reviews to show initially
 
   const fetchData = async () => {
-    const res = await fetch(`http://localhost:8080/api/reviews/getAll`);
+    const res = await fetch(`http://localhost:9090/api/reviews/getAll`);
     const data = await res.json();
     setReviews(data);
   };
@@ -18,7 +18,7 @@ function Review({ itemId }) {
     fetchData();
   }, []);
 const handleDelete= async(id)=>{
- const res=await fetch(`http://localhost:8080/api/reviews/delete/${id}`,{
+ const res=await fetch(`http://localhost:9090/api/reviews/delete/${id}`,{
 method:"DELETE"
   })
   if(res.ok){
@@ -28,7 +28,7 @@ method:"DELETE"
 }
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
-    const res = await fetch(`http://localhost:8080/api/reviews/create/${itemId}`, {
+    const res = await fetch(`http://localhost:9090/api/reviews/create/${itemId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

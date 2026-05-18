@@ -8,7 +8,7 @@ function Navbar() {
 
   // Fetch rides data from the backend
   const fetchData = async () => {
-    const res = await fetch("http://localhost:3001/api/rides/getAllRides");
+    const res = await fetch("http://localhost:9090/api/rides/getAllRides");
     const data = await res.json();
     setData(data);  // Store the fetched data
   };
